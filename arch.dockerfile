@@ -58,7 +58,7 @@
     COPY --from=build / /
     COPY --from=distroless-curl / /
     COPY --from=distroless-redis /usr/local/bin/redis-cli /usr/local/bin/redis-cli
-    COPY --from=distroless-redis /usr/local/bin/healthcheck /usr/local/bin/mongodb
+    COPY --from=distroless-mongodb /usr/local/bin/healthcheck /usr/local/bin/mongodb
 
 # :: EXECUTE
   USER 0:0
