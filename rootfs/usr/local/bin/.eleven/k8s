@@ -84,6 +84,23 @@
           done
         ;;
 
+        "mongodb")
+          # eleven k8s wait mongodb 127.0.0.1 27017 60
+          PORT="${2:-27017}"
+          TIMEOUT="${3:-60}"
+          START=$(date +%s)
+          until MONGODB_HOST=${1} MONGODB_PORT=${PORT} /usr/local/bin/mongodb; do
+            NOW=$(date +%s)
+            ELAPSED=$((NOW - START))
+            if [ "${ELAPSED}" -ge "${TIMEOUT}" ]; then
+              eleven log error "timed out after ${TIMEOUT}s waiting for ${1} to be ready!"
+              exit 1
+            fi
+            eleven log info "waiting for ${1} to be ready..."
+            sleep 2
+          done
+        ;;
+
         *)
           eleven log warning "function ${FN} does not exist"
           exit 1

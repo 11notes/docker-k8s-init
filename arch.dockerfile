@@ -6,6 +6,7 @@
   FROM 11notes/distroless:dnslookup AS distroless-dnslookup
   FROM 11notes/distroless:curl AS distroless-curl
   FROM 11notes/redis:8 AS distroless-redis
+  FROM 11notes/mongodb:9 AS distroless-mongodb
 
 
 # ╔═════════════════════════════════════════════════════╗
@@ -57,6 +58,7 @@
     COPY --from=build / /
     COPY --from=distroless-curl / /
     COPY --from=distroless-redis /usr/local/bin/redis-cli /usr/local/bin/redis-cli
+    COPY --from=distroless-redis /usr/local/bin/healthcheck /usr/local/bin/mongodb
 
 # :: EXECUTE
   USER 0:0
